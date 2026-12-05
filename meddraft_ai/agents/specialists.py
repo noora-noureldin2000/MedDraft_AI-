@@ -253,7 +253,44 @@ class ProofReaderSpecialist(BaseSpecialist):
 
 class ReferencesSpecialist(BaseSpecialist):
     def __init__(self):
-        super().__init__("REFERENCES", ["doi_reference_validator", "research_surfer", "medical-clinicaltrials"])
+        super().__init__("REFERENCES", [
+            "doi_reference_validator",
+            "research_surfer",
+            "medical-clinicaltrials",
+            # Endnote CWYW fields, plain-text citation recovery, metadata fetching.
+            "endnote-cwyw/SKILL.md",
+        ])
+
+
+class DataAnalysisSpecialist(BaseSpecialist):
+    """Quantitative analysis desk for clinical research data.
+
+    Carries the SAP-driven data-analyst workflow, the test-selection and
+    study-design matrix, the R MICE/PSM/meta-analysis recipes, and the
+    spreadsheet pack needed to read and recalculate source workbooks.
+    """
+    def __init__(self):
+        super().__init__("DATA_ANALYSIS", [
+            "xlsx/SKILL.md",
+            "data-analyst/SKILL.md",
+            "biostatistician-expert/SKILL.md",
+            "advanced-biostatistics/SKILL.md",
+            "stats-reporting-audit/SKILL.md",
+        ])
+
+
+class DocumentToolsSpecialist(BaseSpecialist):
+    """Word/spreadsheet document engineering and workspace hygiene.
+
+    Covers tracked changes and comments in .docx, OOXML edits, formula-safe
+    workbook editing with recalculation, and file/folder organization.
+    """
+    def __init__(self):
+        super().__init__("DOCUMENT_TOOLS", [
+            "docx/SKILL.md",
+            "xlsx/SKILL.md",
+            "file-organizer/SKILL.md",
+        ])
 
 
 class TrialsSpecialist(BaseSpecialist):

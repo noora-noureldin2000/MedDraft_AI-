@@ -27,7 +27,13 @@ REGISTERED_PROMPT_SUBDIRS: List[str] = [
     "sciwrite",
     "pdf",                  # Phase 2: newly registered
     "docx",                 # Phase 2: newly registered
+    "xlsx",                 # Spreadsheet creation/analysis + formula recalculation
     "pptx",                 # Deck builder + sourced figures (Noora PPT design language)
+    "data-analyst",         # SAP-driven clinical data analysis + APA report export
+    "biostatistician-expert",  # Study design, test-selection matrix, diagnostic/risk math
+    "advanced-biostatistics",  # MICE, propensity-score matching, meta-analysis workflows
+    "endnote-cwyw",         # Endnote CWYW fields, plain-text citation recovery, fetching
+    "file-organizer",       # Workspace/file structure cleanup and duplicate detection
     "thesis-discussion-writer",
     "systematic-review-discussion",  # SR/MA Discussion architect (zero-omission + GRADE)
     "secondary-citation-extractor",  # Nested/secondary citation tracing + dual attribution
@@ -171,6 +177,74 @@ AUTO_ROUTE_KEYWORDS: Dict[str, List[str]] = {
         "create slides",
         "presentation slides",
         "conference slides",
+    ],
+    "docx": [
+        "docx",
+        "word document",
+        "word file",
+        "tracked changes",
+        "redline",
+        "ooxml",
+        "word comments",
+        "accept changes",
+    ],
+    "xlsx": [
+        "xlsx",
+        "xlsm",
+        "spreadsheet",
+        "excel workbook",
+        "excel file",
+        "worksheet",
+        "recalculate formulas",
+        "formula error",
+    ],
+    "data-analyst": [
+        "data analysis",
+        "data cleaning",
+        "descriptive statistics",
+        "table 1",
+        "statistical analysis plan",
+        "multivariable",
+        "clean dataset",
+        "analysis report",
+    ],
+    "biostatistician-expert": [
+        "statistical test",
+        "test selection",
+        "shapiro-wilk",
+        "levene",
+        "mann-whitney",
+        "kruskal-wallis",
+        "post-hoc",
+        "study design",
+    ],
+    "advanced-biostatistics": [
+        "multiple imputation",
+        "propensity score",
+        "random-effects",
+        "forest plot",
+        "funnel plot",
+        "meta-regression",
+        "heterogeneity",
+        "rubin's rules",
+    ],
+    "endnote-cwyw": [
+        "endnote",
+        "cwyw",
+        "cite while you write",
+        "unformatted citation",
+        "temporary citation",
+        "endnote library",
+    ],
+    "file-organizer": [
+        "organize my files",
+        "organize files",
+        "file organization",
+        "duplicate files",
+        "folder structure",
+        "clean up downloads",
+        "downloads folder",
+        "rename files",
     ],
     # Nature Paper Skills triggers (single source of truth in nature_integration).
     **_NATURE_TRIGGERS,

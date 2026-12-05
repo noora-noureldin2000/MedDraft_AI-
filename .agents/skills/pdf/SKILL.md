@@ -166,6 +166,20 @@ story.append(Paragraph("Content for page 2", styles['Normal']))
 doc.build(story)
 ```
 
+#### Subscripts and Superscripts
+Built-in ReportLab fonts do not contain Unicode sub/superscript glyphs
+(₀₁₂₃₄₅₆₇₈₉, ⁰¹²³⁴⁵⁶⁷⁸⁹). Use XML markup instead, especially for chemical
+formulae and statistical notation:
+
+```python
+from reportlab.platypus import Paragraph
+from reportlab.lib.styles import getSampleStyleSheet
+
+styles = getSampleStyleSheet()
+chemical = Paragraph("H<sub>2</sub>O", styles['Normal'])
+squared = Paragraph("x<super>2</super> + y<super>2</super>", styles['Normal'])
+```
+
 ## Command-Line Tools
 
 ### pdftotext (poppler-utils)

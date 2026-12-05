@@ -194,12 +194,47 @@
     "pdf": {
       "source": "./.agents/skills/pdf",
       "sourceType": "local",
-      "computedHash": "71545cb640117e9ced95dde5021973b75caa43ae6af9e991b56eac2f3a112426"
+      "computedHash": "241d5be45b81cec205d654549da98b09bcf016c9826aa5d64ad1eb370bdb24df"
     },
     "pptx": {
       "source": "./.agents/skills/pptx",
       "sourceType": "local",
       "computedHash": "e5b887d86f101037c4ebe5dcc82e9c062efa25eea38939321ad7d251a0edd77c"
+    },
+    "docx": {
+      "source": "./.agents/skills/docx",
+      "sourceType": "local",
+      "computedHash": "1a98b61f2164c35d1dcb98aa61a9caf5fcc57c9af77c547e810792e3dbfb316c"
+    },
+    "xlsx": {
+      "source": "./.agents/skills/xlsx",
+      "sourceType": "local",
+      "computedHash": "21908e2d7ef16ff1156260767092c1cccc9def72ad88303096bd632602ddb323"
+    },
+    "file-organizer": {
+      "source": "./.agents/skills/file-organizer",
+      "sourceType": "local",
+      "computedHash": "5ee3438f65305b8fa917c8b97d3484f445bd4365ae6ea0a615dbf767a130487c"
+    },
+    "advanced-biostatistics": {
+      "source": "./.agents/skills/advanced-biostatistics",
+      "sourceType": "local",
+      "computedHash": "02d6a5c03210f31f6f81b51b5385b13b90defa305db028e6a44efbe7bd2e7cba"
+    },
+    "endnote-cwyw": {
+      "source": "./.agents/skills/endnote-cwyw",
+      "sourceType": "local",
+      "computedHash": "f403f17596741b8a3ba6c61ef4052cf2178f2f59943c07e321d6de78451ab5ee"
+    },
+    "biostatistician-expert": {
+      "source": "./.agents/skills/biostatistician-expert",
+      "sourceType": "local",
+      "computedHash": "9b86bfbc91f98693cd2de203f5daf4a6e9bfd6a9fe5b8783ef16b020d7f129a7"
+    },
+    "data-analyst": {
+      "source": "./.agents/skills/data-analyst",
+      "sourceType": "local",
+      "computedHash": "be6a11c2c012cd66cb72154a817dfe83907a56c387200097585f2262d188d3bf"
     }
   }
 }
