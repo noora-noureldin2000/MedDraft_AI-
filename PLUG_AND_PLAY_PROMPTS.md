@@ -45,6 +45,7 @@ This playbook contains ready-to-paste prompts that unlock **every feature** of t
 | Document/spreadsheet packs (DOCX tracked changes, XLSX formulas + recalculation) | `meddraft_ai/prompts/docx/`, `meddraft_ai/prompts/xlsx/`, `.agents/skills/docx/`, `.agents/skills/xlsx/` (specialists: `DocumentToolsSpecialist`) |
 | Clinical data analysis, test selection, MICE/PSM/meta-analysis workflows | `meddraft_ai/prompts/data-analyst/`, `biostatistician-expert/`, `advanced-biostatistics/` (specialist: `DataAnalysisSpecialist`) |
 | Endnote CWYW repair + reference metadata fetching; workspace file cleanup | `meddraft_ai/prompts/endnote-cwyw/`, `file-organizer/` (specialists: `ReferencesSpecialist`, `DocumentToolsSpecialist`) |
+| Publication-quality R/ggplot2 figures (fonts, palettes, themes, labels, export) | `meddraft_ai/prompts/ggplot-skills/`, `.agents/skills/ggplot-skills/` (specialist: `FigureSpecialist`) |
 | APA 7th stats narrative from JSON | `meddraft_ai/agents/medical_writer_agent.py` |
 | Results-analysis bridge (experiment outputs → findings) | `meddraft_ai/prompts/results-analysis/` |
 | Skill auto-routing registry + Nature chain hook | `meddraft_ai/core/skill_registry.py` (`REGISTERED_PROMPT_SUBDIRS`, `AUTO_ROUTE_KEYWORDS`, `match_skill_for_task`), `meddraft_ai/core/nature_integration.py` (`PIPELINE_CHAINS`, `get_nature_chain`), `meddraft_ai/core/language_routing.py` (mixed Arabic/Latin script detection) |

@@ -329,6 +329,25 @@ class AcademicPaperSpecialist(BaseSpecialist):
         ])
 
 
+class FigureSpecialist(BaseSpecialist):
+    """Publication-quality figure craft and R/ggplot2 visualization.
+
+    Carries the ggplot2 visualization guide (fonts, palettes, themes, labels,
+    export) together with the one-claim-per-figure planner and the
+    publication-grade legibility checklist.
+    """
+    def __init__(self):
+        super().__init__(
+            "FIGURES",
+            [
+                "ggplot-skills/SKILL.md",
+                "figure-planner/SKILL.md",
+                "figure-style/SKILL.md",
+            ],
+            priority_keywords=["ggplot-skills/SKILL.md"],
+        )
+
+
 class RebuttalSpecialist(BaseSpecialist):
     """Author-side reviewer-response workflow: inventory every ask, draft
     calibrated point-by-point replies, and grade coverage.

@@ -235,6 +235,11 @@
       "source": "./.agents/skills/data-analyst",
       "sourceType": "local",
       "computedHash": "be6a11c2c012cd66cb72154a817dfe83907a56c387200097585f2262d188d3bf"
+    },
+    "ggplot-skills": {
+      "source": "./.agents/skills/ggplot-skills",
+      "sourceType": "local",
+      "computedHash": "33c4bfea8b681077dcfef35b487bc8fadbc2c7f6461bceca8727b8e978ba8a74"
     }
   }
 }
