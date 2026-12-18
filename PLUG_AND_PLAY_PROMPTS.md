@@ -46,6 +46,7 @@ This playbook contains ready-to-paste prompts that unlock **every feature** of t
 | Clinical data analysis, test selection, MICE/PSM/meta-analysis workflows | `meddraft_ai/prompts/data-analyst/`, `biostatistician-expert/`, `advanced-biostatistics/` (specialist: `DataAnalysisSpecialist`) |
 | Endnote CWYW repair + reference metadata fetching; workspace file cleanup | `meddraft_ai/prompts/endnote-cwyw/`, `file-organizer/` (specialists: `ReferencesSpecialist`, `DocumentToolsSpecialist`) |
 | Publication-quality R/ggplot2 figures (fonts, palettes, themes, labels, export) | `meddraft_ai/prompts/ggplot-skills/`, `.agents/skills/ggplot-skills/` (specialist: `FigureSpecialist`) |
+| Google reCAPTCHA audio-challenge solver for blocked browser sessions | `meddraft_ai/prompts/google-recaptcha-bypass/`, `.agents/skills/google-recaptcha-bypass/`, `meddraft_ai/search/recaptcha_solver.py` (CLI: `refs recaptcha-solve`; specialist: `RecaptchaSolverSpecialist`) |
 | APA 7th stats narrative from JSON | `meddraft_ai/agents/medical_writer_agent.py` |
 | Results-analysis bridge (experiment outputs → findings) | `meddraft_ai/prompts/results-analysis/` |
 | Skill auto-routing registry + Nature chain hook | `meddraft_ai/core/skill_registry.py` (`REGISTERED_PROMPT_SUBDIRS`, `AUTO_ROUTE_KEYWORDS`, `match_skill_for_task`), `meddraft_ai/core/nature_integration.py` (`PIPELINE_CHAINS`, `get_nature_chain`), `meddraft_ai/core/language_routing.py` (mixed Arabic/Latin script detection) |
@@ -1518,6 +1519,7 @@ python main.py --parse-pdf "[PDF_PATH]" --out "[JSON_OUT]" --annotated-pdf "[ANN
 | Scholar stealth search | `python -m meddraft_ai refs scholar-search "your query" --limit 10` |
 | Paper deep dive (abstract/OA/PMCID) | `python -m meddraft_ai refs deep-dive "10.1038/nature12373"` (DOI, PMID, or JSON) |
 | Download OA PDF | `python -m meddraft_ai refs download "{\"title\": \"Paper Title\", \"pdf_url\": \"https://example.com/paper.pdf\"}"` |
+| Solve Google reCAPTCHA audio challenge | `python -m meddraft_ai refs recaptcha-solve "https://scholar.google.com/scholar?q=your+query" --timeout 7` (requires `DrissionPage`, `pydub`, `SpeechRecognition`, ffmpeg; manual/headful fallback preferred) |
 | Trace nested citations | `python -m meddraft_ai refs secondary-cite ./paper.pdf --style Harvard` (add `--markdown` for the dual-attribution template; `--max 10`) |
 | Trials filtered search | `python -m meddraft_ai refs trials-search --condition "multiple sclerosis" --phase "Phase 3" --status Recruiting --limit 5` |
 | Trial record by NCT ID | `python -m meddraft_ai refs trials-get NCT04368728` |
@@ -1545,13 +1547,14 @@ python main.py --parse-pdf "[PDF_PATH]" --out "[JSON_OUT]" --annotated-pdf "[ANN
 | review article, survey paper structure, perspective article | review-article-architecture |
 | data availability, data-sharing statement, accession number | data-availability |
 | systematic review discussion, meta-analysis discussion, GRADE certainty, pooled effect | systematic-review-discussion |
+| reCAPTCHA, CAPTCHA loop, audio challenge, DrissionPage, Google Scholar blocked | google-recaptcha-bypass |
 
 ---
 
 ## ⚠️ Known Gaps (so beginners don't get stuck)
 
 - Reverse-engineering survival curves (IPDfromKM / SPRITE) is **not** included in this repo. Use Prompt 4's table-based reconstruction instead.
-- Google Scholar needs the stealth engine built (`npm run setup` once — installs deps, compiles `dist/cli.js`, downloads Chromium), or it silently returns no results. Default browsing is headful so interactive CAPTCHAs can be solved manually; `BROWSER_HEADLESS=true` opts into headless.
+- Google Scholar needs the stealth engine built (`npm run setup` once — installs deps, compiles `dist/cli.js`, downloads Chromium), or it silently returns no results. Default browsing is headful so interactive CAPTCHAs can be solved manually; `BROWSER_HEADLESS=true` opts into headless. If a reCAPTCHA audio challenge blocks the session, try `python -m meddraft_ai refs recaptcha-solve <URL>` (DrissionPage + ffmpeg + SpeechRecognition) or load the `google-recaptcha-bypass` skill; back off on bot detection and use API-first search.
 - Vendored skill packages under `meddraft_ai/prompts/` (including the 20-pack Nature layer with its own `references/` and `scripts/`) have their own licenses/`.git` metadata; treat them as read-only assets. Upstream source: Boom5426/Nature-Paper-Skills v0.2.0 (7 of 27 upstream skills deliberately skipped — router, scientific-writing, nature-figure production, academic-researcher, conference/academic-presentations, reference-audit-guide — reasons in `meddraft_ai/prompts/nature-paper-skills/README.md`).
 - `main.py` auto-enrichments are bounded by design: Phase 1b trials lookup runs only for clinical-signal topics (limit 5) and Phase 2b secondary tracing caps at 5 claims — use Prompts 8–9 directly for deeper passes.
 - `--pdf-input` vs `--parse-pdf`: `--pdf-input` injects a truncated snippet (25k chars) into manuscript drafting — it is NOT thorough parsing. For full auditable extraction of one paper, always use Prompt 13 (`--parse-pdf`, no truncation, quote-anchored JSON + proof PDF).

@@ -6,6 +6,7 @@ Primary usage from the research-surfer skill:
     python -m meddraft_ai refs scholar-search "query" --limit 5
     python -m meddraft_ai refs deep-dive "doi_or_pmid_or_json"
     python -m meddraft_ai refs download '{"title": "...", "pdf_url": "..."}'
+    python -m meddraft_ai refs recaptcha-solve "https://example.org/search" --timeout 7
     python -m meddraft_ai refs image-search "gingival sulcus histology" --limit 3 --markdown
     python -m meddraft_ai refs image-providers
 
@@ -45,6 +46,13 @@ def build_parser() -> argparse.ArgumentParser:
     download = refs_sub.add_parser("download", help="Download an open-access PDF.")
     download.add_argument("paper", help='JSON string: {"title": "...", "pdf_url": "..."}')
     download.add_argument("--output", default=None, help="Optional output directory.")
+
+    recaptcha = refs_sub.add_parser(
+        "recaptcha-solve",
+        help="Open a URL in DrissionPage and solve a Google reCAPTCHA audio challenge.",
+    )
+    recaptcha.add_argument("url", help="Page URL containing the reCAPTCHA challenge.")
+    recaptcha.add_argument("--timeout", type=int, default=7, help="Element wait timeout in seconds (default 7).")
 
     secondary = refs_sub.add_parser(
         "secondary-cite",
@@ -296,6 +304,11 @@ def main(argv: Optional[List[str]] = None) -> int:
         elif args.refs_command == "download":
             result = orchestrator.download(args.paper, output_dir=args.output)
             print(json.dumps(result, indent=2))
+        elif args.refs_command == "recaptcha-solve":
+            from meddraft_ai.search.recaptcha_solver import solve_url
+            result = solve_url(args.url, timeout=args.timeout)
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+            return 0 if result.get("success") else 1
         elif args.refs_command == "secondary-cite":
             from pathlib import Path
             from meddraft_ai.extraction.secondary_citation import (
@@ -407,7 +420,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                 print("\n".join(lines))
             return 0
         else:
-            print(json.dumps({"error": "No refs subcommand given. Use deep-search, scholar-search, deep-dive, download, secondary-cite, trials-search, trials-get, plan-angles, image-search or image-providers."}, indent=2))
+            print(json.dumps({"error": "No refs subcommand given. Use deep-search, scholar-search, deep-dive, download, recaptcha-solve, secondary-cite, trials-search, trials-get, plan-angles, image-search or image-providers."}, indent=2))
             return 1
     except Exception as e:
         print(json.dumps({"error": str(e)}, indent=2))

@@ -348,6 +348,20 @@ class FigureSpecialist(BaseSpecialist):
         )
 
 
+class RecaptchaSolverSpecialist(BaseSpecialist):
+    """CAPTCHA-blocked browser/research workflow helper.
+
+    Carries the google-recaptcha-bypass skill for audio-challenge solving via
+    DrissionPage, with manual/headful fallback and API-first safeguards.
+    """
+    def __init__(self):
+        super().__init__(
+            "RECAPTCHA_SOLVER",
+            ["google-recaptcha-bypass/SKILL.md"],
+            priority_keywords=["google-recaptcha-bypass/SKILL.md"],
+        )
+
+
 class RebuttalSpecialist(BaseSpecialist):
     """Author-side reviewer-response workflow: inventory every ask, draft
     calibrated point-by-point replies, and grade coverage.

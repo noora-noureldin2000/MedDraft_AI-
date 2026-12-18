@@ -54,6 +54,7 @@ REGISTERED_PROMPT_SUBDIRS: List[str] = [
     "figure-planner",
     "figure-style",
     "ggplot-skills",         # Publication-quality ggplot2 visualization guide (R)
+    "google-recaptcha-bypass",  # reCAPTCHA audio-challenge solver for blocked browser sessions
     "scientific-prose-style",
     "anti-defensive-writing",
     "write-scientific-manuscript",
@@ -261,6 +262,20 @@ AUTO_ROUTE_KEYWORDS: Dict[str, List[str]] = {
         "ggsave",
         "publication-quality ggplot",
         "r visualization",
+    ],
+    "google-recaptcha-bypass": [
+        "recaptcha",
+        "captcha",
+        "audio challenge",
+        "drissionpage",
+        "captcha solver",
+        "solve captcha",
+        "bypass captcha",
+        "blocked by captcha",
+        "google scholar captcha",
+        "unusual traffic",
+        "bot detection",
+        "verification challenge",
     ],
     # Nature Paper Skills triggers (single source of truth in nature_integration).
     **_NATURE_TRIGGERS,

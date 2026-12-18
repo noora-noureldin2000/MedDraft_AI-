@@ -10,6 +10,7 @@ from .specialists import (
     DeepResearchSpecialist,
     AcademicPaperSpecialist,
     FigureSpecialist,
+    RecaptchaSolverSpecialist,
     MedPaperAssistantSpecialist,
     SystematicReviewDiscussionSpecialist,
 )
@@ -27,6 +28,7 @@ __all__ = [
     "DeepResearchSpecialist",
     "AcademicPaperSpecialist",
     "FigureSpecialist",
+    "RecaptchaSolverSpecialist",
     "MedPaperAssistantSpecialist",
     "SystematicReviewDiscussionSpecialist",
     "MedicalWriterAgent"

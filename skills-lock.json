@@ -240,6 +240,11 @@
       "source": "./.agents/skills/ggplot-skills",
       "sourceType": "local",
       "computedHash": "33c4bfea8b681077dcfef35b487bc8fadbc2c7f6461bceca8727b8e978ba8a74"
+    },
+    "google-recaptcha-bypass": {
+      "source": "./.agents/skills/google-recaptcha-bypass",
+      "sourceType": "local",
+      "computedHash": "88ba41d453c9a842519ae25f63b4417d65d470d71cc24b5aa38935984cd5a599"
     }
   }
 }
